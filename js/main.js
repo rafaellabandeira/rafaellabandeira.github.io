@@ -486,8 +486,10 @@ function reservar() {
 function aplicarAnticipoEnTextos() {
   try {
     const t = `${ANTICIPO} €`;
-    const aviso = document.querySelector(".aviso-50 strong");
-    if (aviso) aviso.textContent = `Reserva desde solo ${ANTICIPO_CORTO} €`;
+    const aviso = document.querySelector(".aviso-50");
+    if (aviso) aviso.innerHTML = `💶 <strong>Reserva desde solo ${ANTICIPO_CORTO} €</strong><br>` +
+      `${ANTICIPO_CORTO} € de 1 a ${NOCHES_ANTICIPO_CORTO} noches · ${ANTICIPO_LARGO} € desde ${NOCHES_ANTICIPO_CORTO + 1} noches<br>` +
+      `Resto a pagar en destino`;
     document.querySelectorAll("#resultado p").forEach(p => {
       const st = p.querySelector("strong");
       if (st && st.textContent.trim().startsWith("Reserva ahora")) {
