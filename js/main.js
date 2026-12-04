@@ -1,616 +1,1156 @@
-// ================= MAIN.JS COMPLETO - RÍO MUNDO =================
+<!DOCTYPE html>  
+<html lang="es">  
 
-function fechaLocal(date) {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cabañas en Riópar con lago privado | Casas rurales Río Mundo</title>
+
+<meta name="description" content="Cabañas rurales en Riópar (Albacete) con lago privado y piscina en verano, a 5 minutos del Nacimiento del Río Mundo. Reserva online con calendario.">
+<meta name="keywords" content="cabañas en Riópar, casas rurales Riópar, cabañas río mundo, nacimiento del río mundo, alojamiento rural Albacete, cabaña con lago privado, Sierra del Segura, bono regalo">
+
+<link rel="canonical" href="https://casaruralriomundo.es/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Cabañas Río Mundo · Riópar">
+<meta property="og:title" content="Cabañas en Riópar con lago privado | Casas rurales Río Mundo">
+<meta property="og:description" content="Cabañas rurales en Riópar (Albacete) con lago privado y piscina en verano, a 5 minutos del Nacimiento del Río Mundo. Reserva online con calendario.">
+<meta property="og:url" content="https://casaruralriomundo.es/">
+<meta property="og:image" content="https://casaruralriomundo.es/images/1000173073.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cabañas en Riópar con lago privado | Casas rurales Río Mundo">
+<meta name="twitter:description" content="Cabañas rurales en Riópar (Albacete) con lago privado y piscina en verano, a 5 minutos del Nacimiento del Río Mundo. Reserva online con calendario.">
+<meta name="twitter:image" content="https://casaruralriomundo.es/images/1000173073.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Cabañas Río Mundo · Complejo El Lagunazo", "description": "Cabañas rurales en Riópar (Albacete) con lago privado y piscina en verano, a 5 minutos del Nacimiento del Río Mundo. Reserva online con calendario.", "url": "https://casaruralriomundo.es/", "image": "https://casaruralriomundo.es/images/1000173073.jpg", "telephone": "+34620419157", "address": {"@type": "PostalAddress", "addressLocality": "Riópar", "addressRegion": "Albacete", "addressCountry": "ES"}, "geo": {"@type": "GeoCoordinates", "latitude": 38.4880635, "longitude": -2.4343093}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Lago privado", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Piscina en verano", "value": true}, {"@type": "LocationFeatureSpecification", "name": "WiFi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Aparcamiento", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Chimenea de leña", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Estufa de pellets", "value": true}], "containsPlace": [{"@type": "House", "name": "Cabaña Campanilla", "url": "https://casaruralriomundo.es/cabana-campanilla.html", "occupancy": {"@type": "QuantitativeValue", "maxValue": 6}}, {"@type": "House", "name": "Cabaña El Tejo", "url": "https://casaruralriomundo.es/cabana-el-tejo.html", "occupancy": {"@type": "QuantitativeValue", "maxValue": 4}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Se admiten mascotas?", "acceptedAnswer": {"@type": "Answer", "text": "Se admite un máximo de una mascota por cabaña, bajo la exclusiva responsabilidad de su dueño."}}, {"@type": "Question", "name": "¿Incluye ropa de cama y toallas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, hay ropa de cama y toallas."}}, {"@type": "Question", "name": "¿Hay wifi?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, hay wifi."}}, {"@type": "Question", "name": "¿Hay leña para la chimenea?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Está incluida una cesta de leña. Si necesitas más, puedes pedirla; puede tener coste adicional."}}, {"@type": "Question", "name": "¿Hay aparcamiento?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, se aparca al lado de las cabañas."}}, {"@type": "Question", "name": "¿Se puede fumar?", "acceptedAnswer": {"@type": "Answer", "text": "Está prohibido fumar."}}, {"@type": "Question", "name": "¿Cómo se paga el resto de la estancia?", "acceptedAnswer": {"@type": "Answer", "text": "El resto se paga en destino, en efectivo o por Bizum."}}, {"@type": "Question", "name": "¿Hay piscina?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La piscina está disponible desde el 20 de junio hasta el 15 de septiembre, aproximadamente, dependiendo de la climatología."}}, {"@type": "Question", "name": "¿Cómo llegar?", "acceptedAnswer": {"@type": "Answer", "text": "Busca «El Lagunazo, Riópar» en Google Maps."}}]}</script>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/favicon.svg">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+body { font-family: 'DM Sans', sans-serif !important; }
+
+/* ===== CABECERA FIJA (siempre visible al hacer scroll) ===== */
+html { scroll-behavior: smooth; }
+
+.navbar {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
 }
 
-const BACKEND_URL = "https://rafaellabandeira-github-io.onrender.com/reservas";
-
-// Importe que se paga ahora para reservar (el resto se paga en destino)
-// Anticipo según la estancia: 3 noches o menos = 50 €, 4 noches o más = 100 €
-const ANTICIPO_CORTO = 50;
-const ANTICIPO_LARGO = 100;
-const NOCHES_ANTICIPO_CORTO = 3;
-function anticipoPara(noches) {
-  return noches <= NOCHES_ANTICIPO_CORTO ? ANTICIPO_CORTO : ANTICIPO_LARGO;
-}
-let ANTICIPO = ANTICIPO_CORTO;
-
-// ---------- CONTRASEÑA DE ADMIN ----------
-// No está en el código: se escribe una vez y se recuerda en ESTE dispositivo.
-// Se envía al servidor en cada bloqueo/desbloqueo (cabecera x-admin-password).
-const CLAVE_STORAGE = "riomundo_admin_pw";
-let adminPassword = null;
-let cargaFallida = false;
-
-function leerClaveGuardada() {
-  try { return localStorage.getItem(CLAVE_STORAGE); } catch(e) { return null; }
-}
-function guardarClave(c) { try { localStorage.setItem(CLAVE_STORAGE, c); } catch(e) {} }
-function borrarClaveGuardada() { try { localStorage.removeItem(CLAVE_STORAGE); } catch(e) {} }
-
-// Devuelve "ok", "incorrecta" o "error" (servidor sin respuesta / bloqueado)
-async function verificarPassword(pw) {
-  try {
-    const res = await fetch(BACKEND_URL.replace("/reservas", "/admin/verificar"), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password: pw })
-    });
-    if (res.ok) return "ok";
-    if (res.status === 401) return "incorrecta";
-    return "error";
-  } catch (err) { return "error"; }
+.nav-pills {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 64px; /* misma altura que la navbar */
+  z-index: 999;
 }
 
-// ---------- CARGA DE RESERVAS ----------
-// Devuelve null si falla (antes devolvía todo vacío = todo libre = riesgo de dobles reservas)
-async function cargarReservasBackend() {
-  try {
-    const control = new AbortController();
-    const temporizador = setTimeout(() => control.abort(), 30000);
-    const res = await fetch(BACKEND_URL, { signal: control.signal });
-    clearTimeout(temporizador);
-    if (!res.ok) throw new Error("Error " + res.status);
-    const data = await res.json();
-    const reservas = { campanilla: [], tejo: [], bloqueos_campanilla: [], bloqueos_tejo: [] };
-    for (let cabana of ["campanilla", "tejo"]) {
-      reservas[cabana] = data[cabana]?.map(f => f.slice(0, 10)) || [];
-    }
-    reservas.bloqueos_campanilla = data.bloqueados_campanilla || [];
-    reservas.bloqueos_tejo = data.bloqueados_tejo || [];
-    return reservas;
-  } catch (err) {
-    console.error(err);
-    return null;
-  }
+/* Al pulsar un enlace, la sección no queda tapada por la cabecera */
+#reserva-online,
+#cabanas,
+#contacto,
+#resultado,
+#pasoDatos {
+  scroll-margin-top: 130px;
 }
 
-async function guardarBloqueoEnBackend(fecha, bloquear, cabaña) {
-  try {
-    const res = await fetch(BACKEND_URL, {
-      method: bloquear ? "POST" : "DELETE",
-      headers: { "Content-Type": "application/json", "x-admin-password": adminPassword || "" },
-      body: JSON.stringify({ fecha, cabaña })
-    });
-    if (res.status === 401) {
-      alert("Contraseña de administrador no válida. Modo administrador desactivado.");
-      desactivarAdmin(true);
-      return false;
-    }
-    if (!res.ok) {
-      alert("No se pudo guardar el cambio. Recarga la página e inténtalo de nuevo.");
-      return false;
-    }
-    return true;
-  } catch (err) {
-    console.error(err);
-    alert("Error al conectar con el servidor. El cambio no se ha guardado.");
-    return false;
-  }
+.navbar {
+  background: #1a3d2b !important;
+  padding: 0 16px !important;
+  height: 64px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  box-shadow: none !important;
 }
 
-function desactivarAdmin(borrarClave) {
-  adminActivo = false;
-  adminPassword = null;
-  if (borrarClave) borrarClaveGuardada();
-  const b = document.getElementById("adminButton");
-  if (b) b.style.backgroundColor = "#444";
+.nav-logo {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  text-decoration: none !important;
+  font-size: unset !important;
+  color: unset !important;
+  text-shadow: none !important;
 }
 
-let reservasGlobal = {};
-let fechasOcupadasFlatpickr = [];
-let bloqueosFlatpickr = [];
-let flatpickrInstance;
-let adminActivo = false;
-let rangoInicio = null;
-let rangoFin = null;
+.nav-logo::before { content: none !important; }
 
-function esBloqueada(fechaISO) {
-  return fechasOcupadasFlatpickr.includes(fechaISO) || bloqueosFlatpickr.includes(fechaISO);
-}
-function sumarDias(fechaISO, dias) {
-  const d = new Date(fechaISO + "T12:00:00");
-  d.setDate(d.getDate() + dias);
-  return fechaLocal(d);
-}
-function esPrimerDiaBloque(fechaISO) {
-  return esBloqueada(fechaISO) && !esBloqueada(sumarDias(fechaISO, -1));
+.nav-logo-icon {
+  width: 38px; height: 38px;
+  background: #2e6b47;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 19px; flex-shrink: 0;
 }
 
-function colorearDias(date) {
-  const hoy = new Date(); hoy.setHours(0,0,0,0);
-  const fechaISO = fechaLocal(date);
-  const fechaAyer = sumarDias(fechaISO, -1);
-  const fechaManana = sumarDias(fechaISO, 1);
-  if (date < hoy) return "dia-pasado";
-  if (!esBloqueada(fechaISO) && esBloqueada(fechaAyer)) return "dia-salida";
-  if (!esBloqueada(fechaISO) && esBloqueada(fechaManana)) return "dia-libre";
-  if (!esBloqueada(fechaISO)) return "dia-libre";
-  if (esPrimerDiaBloque(fechaISO)) return "dia-entrada-ocupada";
-  return "dia-bloqueado";
+.nav-logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+
+.nav-logo-text span:first-child {
+  font-size: 15px; font-weight: 600; color: #fff; letter-spacing: 0.01em;
 }
 
-function limpiarSeleccionVisual() {
-  document.querySelectorAll(".flatpickr-day").forEach(d => {
-    d.classList.remove("startRange", "inRange", "endRange", "selected");
+.nav-logo-text span:last-child {
+  font-size: 11px; color: #7dd3a8; font-weight: 300;
+  letter-spacing: 0.07em; text-transform: uppercase;
+}
+
+.hamburger span { background: #fff !important; }
+.nav-menu { list-style: none !important; }
+.nav-menu li { list-style: none !important; }
+
+.nav-pills {
+  background: #fff;
+  border-bottom: 1px solid #e8e1d4;
+  display: flex; gap: 8px;
+  padding: 10px 16px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.nav-pills::-webkit-scrollbar { display: none; }
+
+.pill {
+  white-space: nowrap; padding: 7px 16px;
+  border-radius: 20px; font-size: 12px; font-weight: 500;
+  border: 1.5px solid #e8e1d4; color: #6b7f71;
+  background: #fff; cursor: pointer; flex-shrink: 0;
+  text-decoration: none; display: inline-block;
+}
+
+.pill.active, .pill:hover {
+  background: #2e6b47; border-color: #2e6b47; color: #fff;
+}
+
+.hero {
+  position: relative !important;
+  height: 70vh !important;
+  min-height: unset !important;
+  background-image: url('/images/1000173073.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  display: block !important;
+  overflow: hidden !important;
+}
+
+.hero::before {
+  content: '' !important;
+  position: absolute !important; inset: 0 !important;
+  background: linear-gradient(to bottom,
+    rgba(10,30,18,.15) 0%,
+    rgba(10,30,18,.0) 15%,
+    rgba(10,30,18,.55) 55%,
+    rgba(10,30,18,.9) 100%
+  ) !important;
+  z-index: 1 !important;
+}
+
+.header-inner { display: none !important; }
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-70%);
+  left: 0; right: 0;
+  z-index: 2;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,.15);
+  border: 1.5px solid rgba(255,255,255,.5);
+  border-radius: 24px; padding: 7px 16px;
+  font-size: 13px; font-weight: 600; color: #fff;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 14px; backdrop-filter: blur(6px);
+}
+
+.hero-badge::before {
+  content: ''; width: 7px; height: 7px;
+  background: #7dd3a8; border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .4; transform: scale(1.5); }
+}
+
+.hero-content h1 {
+  font-family: 'Fraunces', serif !important;
+  font-size: 42px !important; color: #fff !important;
+  line-height: 1.05 !important; margin-bottom: 14px !important;
+  text-shadow: 0 2px 20px rgba(0,0,0,.4) !important;
+}
+
+.hero-content h1 em {
+  font-style: italic; color: #7dd3a8;
+  display: block; font-size: 48px;
+}
+
+.hero-content .hero-sub {
+  font-size: 15px !important;
+  color: rgba(255,255,255,.88) !important;
+  font-weight: 300 !important; line-height: 1.6 !important;
+  text-shadow: 0 1px 8px rgba(0,0,0,.5) !important;
+  max-width: 320px !important;
+  margin: 0 auto !important;
+}
+
+.bienvenida-nueva {
+  padding: 28px 20px 24px;
+  border-bottom: 1px solid #e8e1d4;
+  max-width: 1200px; margin: auto;
+}
+
+.section-label {
+  font-size: 10px; font-weight: 600; color: #2e6b47;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+
+.section-label::after { content: ''; flex: 1; height: 1px; background: #d4edda; }
+
+.bienvenida-nueva h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; color: #1a3d2b; line-height: 1.2; margin-bottom: 12px;
+}
+
+.bienvenida-nueva h2 em { font-style: italic; color: #2e6b47; }
+
+.bienvenida-nueva > p {
+  font-size: 14px; color: #6b7f71; line-height: 1.7;
+  font-weight: 300; margin-bottom: 20px;
+}
+
+.features-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+
+.feat-pill {
+  display: flex; align-items: center; gap: 6px;
+  background: #d4edda; color: #1a3d2b;
+  border-radius: 10px; padding: 8px 13px;
+  font-size: 12.5px; font-weight: 500;
+}
+
+.rating-strip {
+  display: flex; align-items: center; gap: 10px;
+  background: #fff; border-radius: 12px; padding: 12px 14px;
+  box-shadow: 0 1px 8px rgba(26,61,43,.07);
+}
+
+.rating-avatars { display: flex; }
+
+.avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid #fff; background: #2e6b47; color: #fff;
+  font-size: 11px; display: flex; align-items: center;
+  justify-content: center; margin-left: -8px; font-weight: 600;
+}
+
+.avatar:first-child { margin-left: 0; }
+.rating-text { flex: 1; }
+.rating-stars { color: #f5a623; font-size: 14px; letter-spacing: 2px; margin-bottom: 2px; }
+.rating-text p { font-size: 11.5px; color: #6b7f71; margin: 0; line-height: 1.3; }
+.rating-text p strong { color: #1a3d2b; }
+
+:root {
+  --green-deep: #1a3d2b; --green-mid: #2e6b47;
+  --green-light: #d4edda; --muted-green: #6b7f71;
+}
+
+.cabanas-nuevas { display: flex; flex-direction: column; gap: 20px; margin-top: 20px; }
+
+.cabin-card-nueva {
+  background: #fff; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 2px 16px rgba(26,61,43,.10); transition: transform .2s;
+}
+
+.cabin-card-nueva:active { transform: scale(0.98); }
+.cabin-card-photo { height: 210px; position: relative; overflow: hidden; }
+
+.cabin-card-photo img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .5s ease; display: block;
+}
+
+.cabin-card-nueva:hover .cabin-card-photo img { transform: scale(1.05); }
+
+.cabin-card-photo::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 45%, rgba(26,61,43,.65) 100%);
+}
+
+.cabin-tag {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+  background: rgba(255,255,255,.92); color: var(--green-mid);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 5px 11px; border-radius: 20px;
+}
+
+.cabin-capacity {
+  position: absolute; bottom: 14px; left: 14px; z-index: 2;
+  color: #fff; font-size: 13px; display: flex; align-items: center; gap: 5px;
+}
+
+.cabin-body { padding: 18px 18px 20px; }
+
+.cabin-body h3 {
+  font-family: 'Fraunces', serif; font-size: 22px;
+  color: var(--green-deep); margin: 0 0 6px;
+}
+
+.cabin-body p {
+  font-size: 13.5px; color: var(--muted-green);
+  line-height: 1.65; margin: 0 0 16px;
+}
+
+.cabin-feats { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+
+.cabin-feat {
+  display: flex; align-items: center; gap: 5px;
+  background: var(--green-light); color: var(--green-deep);
+  border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 500;
+}
+
+.cabin-cta {
+  display: block; text-align: center; background: var(--green-mid);
+  color: #fff; text-decoration: none; border-radius: 12px; padding: 13px;
+  font-size: 14px; font-weight: 500; letter-spacing: 0.02em; transition: background .2s;
+}
+
+.cabin-cta:hover { background: var(--green-deep); }
+
+@media (min-width: 768px) {
+  .cabanas-nuevas { flex-direction: row; }
+  .cabin-card-nueva { flex: 1; }
+  .cabin-card-photo { height: 280px; }
+}
+
+.turismo-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px; margin-top: 20px;
+}
+
+.turismo-card {
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  background: white; border: 2px solid #4caf50;
+  transition: transform 0.3s ease; text-decoration: none;
+  color: inherit; display: block;
+}
+
+.turismo-card:hover { transform: translateY(-5px); }
+.turismo-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.turismo-card-body { padding: 12px 14px; }
+.turismo-card-body h3 { font-size: 0.95rem; color: #2e7d32; margin: 0; line-height: 1.3; }
+.turismo-card-body span { font-size: 0.8rem; color: #888; margin-top: 4px; display: block; }
+
+@media (max-width: 768px) { .turismo-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .turismo-grid { grid-template-columns: 1fr; } }
+
+#whatsappButton {
+  position: fixed; bottom: 20px; right: 20px;
+  width: 60px; height: 60px; z-index: 1000; border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3); background-color: #25D366;
+  display: flex; justify-content: center; align-items: center;
+}
+#whatsappButton img { width: 35px; height: 35px; }
+
+#adminButton {
+  position: fixed; bottom: 20px; left: 20px;
+  width: 50px; height: 50px; z-index: 1000; border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3); background-color: #444;
+  color: #fff; font-size: 24px; display: none;
+  justify-content: center; align-items: center; cursor: pointer;
+}
+
+@media (max-width: 600px) { .flatpickr-calendar.inline { width: 100% !important; } }
+
+/* ===== COLORES CALENDARIO MÁXIMA PRIORIDAD ===== */
+.flatpickr-day.dia-bloqueado {
+  background: #c62828 !important;
+  color: white !important;
+  text-decoration: line-through !important;
+  cursor: not-allowed !important;
+  opacity: 1 !important;
+}
+
+.flatpickr-day.dia-entrada-ocupada {
+  background: #ffb74d !important;
+  color: #4a2800 !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+  pointer-events: all !important;
+}
+
+.flatpickr-day.dia-salida {
+  background: #e8f5e9 !important;
+  color: #1b5e20 !important;
+  border: 2px solid #2e7d32 !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+  pointer-events: all !important;
+}
+
+.flatpickr-day.dia-libre {
+  background: #e8f5e9 !important;
+  color: #1b5e20 !important;
+  opacity: 1 !important;
+}
+
+.flatpickr-day.dia-pasado {
+  background: #ffc1c1 !important;
+  color: #b71c1c !important;
+  text-decoration: line-through !important;
+  cursor: not-allowed !important;
+  opacity: 1 !important;
+}
+
+.flatpickr-day.flatpickr-disabled {
+  opacity: 1 !important;
+}
+
+/* ===== FIX SELECCIÓN AZUL ===== */
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.inRange,
+.flatpickr-day.selected.dia-libre,
+.flatpickr-day.startRange.dia-libre,
+.flatpickr-day.endRange.dia-libre,
+.flatpickr-day.inRange.dia-libre,
+.flatpickr-day.selected.dia-salida,
+.flatpickr-day.startRange.dia-salida,
+.flatpickr-day.endRange.dia-salida,
+.flatpickr-day.inRange.dia-salida,
+.flatpickr-day.selected.dia-entrada-ocupada,
+.flatpickr-day.startRange.dia-entrada-ocupada,
+.flatpickr-day.endRange.dia-entrada-ocupada,
+.flatpickr-day.inRange.dia-entrada-ocupada {
+  background-color: #1a73e8 !important;
+  color: white !important;
+  border-color: #1a73e8 !important;
+}
+
+/* ===== LEYENDA CALENDARIO ===== */
+.calendario-leyenda {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #f9f9f9;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  font-size: 12.5px;
+  color: #444;
+}
+
+.leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.leyenda-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* ===== AVISO 100 € Y BOTÓN CALCULAR DESTACADO ===== */
+.aviso-100 {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: #e8f5e9;
+  border: 2px solid #2e6b47;
+  border-radius: 10px;
+  text-align: center;
+  color: #1a3d2b;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Una sola línea: el tamaño se adapta al ancho de la pantalla */
+.aviso-50 { white-space: normal; line-height: 1.5; }
+.aviso-50 strong { font-size: clamp(12px, 3.9vw, 18px); }
+
+.reserva-box #btnCalcular {
+  margin-top: 12px;
+  padding: 16px 12px;
+  background: #f57c00;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(245, 124, 0, 0.45);
+}
+
+.reserva-box #btnCalcular:hover,
+.reserva-box #btnCalcular:active {
+  background: #e65100;
+}
+
+/* ===== MES Y AÑO DEL CALENDARIO: bien visibles sobre el fondo oscuro ===== */
+.flatpickr-months .flatpickr-month,
+.flatpickr-current-month,
+.flatpickr-current-month span.cur-month,
+.flatpickr-current-month input.cur-year,
+.flatpickr-current-month .flatpickr-monthDropdown-months {
+  color: #fff !important;
+  fill: #fff !important;
+  font-weight: 700 !important;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months {
+  font-size: 1.15rem !important;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months .flatpickr-monthDropdown-month {
+  background-color: #1a3d2b !important;
+  color: #fff !important;
+}
+
+/* ===== RESERVA EN DOS PASOS ===== */
+.reserva-box #btnContinuar,
+.reserva-box #btnPagar {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 16px 12px;
+  background: #2e7d32;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(46, 125, 50, 0.4);
+}
+
+.reserva-box #btnContinuar:hover,
+.reserva-box #btnContinuar:active,
+.reserva-box #btnPagar:hover,
+.reserva-box #btnPagar:active {
+  background: #1b5e20;
+}
+
+/* ===== BOTÓN "RESERVAR ESTA CABAÑA" EN LAS TARJETAS ===== */
+.cabin-reservar {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  background: #f57c00;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cabin-reservar:hover { background: #e65100; }
+
+/* ===== CONDICIONES Y CASILLA DE PRIVACIDAD (paso 2) ===== */
+.condiciones-reserva {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #f3f6f7;
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #444;
+}
+
+.condiciones-reserva p + p { margin-top: 6px; }
+
+.check-privacidad {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #333;
+}
+
+.reserva-box .check-privacidad input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  padding: 0;
+  flex-shrink: 0;
+  accent-color: #2e6b47;
+}
+
+.check-privacidad a {
+  color: #2e6b47;
+  text-decoration: underline;
+}
+
+/* ===== PREGUNTAS FRECUENTES ===== */
+.faq-lista { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+
+/* Menos espacio entre el motor de reservas, las preguntas y el contacto */
+#reserva-online { padding-bottom: 10px; }
+#reserva-online .reserva-box { margin-bottom: 10px; }
+#faq { padding-top: 10px; padding-bottom: 10px; }
+#contacto { padding-top: 10px; }
+
+.faq-item {
+  background: #fff;
+  border: 1.5px solid #e8e1d4;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.faq-item[open] { border-color: #2e6b47; }
+
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 14.5px;
+  color: #1a3d2b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::after {
+  content: '+';
+  font-size: 22px;
+  line-height: 1;
+  color: #2e6b47;
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after { content: '−'; }
+
+.faq-item p {
+  margin: 0;
+  padding: 0 14px 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555;
+}
+
+.faq-item p a { color: #2e6b47; text-decoration: underline; }
+
+/* ===== CANDADO ADMIN: oculto salvo en tu dispositivo ===== */
+#adminButton.visible { display: flex; }
+
+#pasoDatos {
+  display: none;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e0e0e0;
+}
+
+#pasoDatos h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  color: #1a3d2b;
+  margin: 0 0 8px;
+}
+
+/* ===== BORDES VERDES (como el motor de reservas) ===== */
+.cabin-card-nueva { border: 4px solid #4caf50; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,.1); }
+.enlaces-zona{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.enlaces-zona a{display:block;padding:12px 14px;background:#f1f8f2;border-left:4px solid #4caf50;border-radius:10px;color:#2e6b47;text-decoration:none;font-weight:500}
+.enlaces-zona a:hover{background:#e3f1e5}
+.turismo-card { border: 4px solid #4caf50; border-radius: 16px; }
+.nav-pills { gap: 5px !important; padding: 10px 10px !important; }
+.nav-pills .pill { background:#2e6b47; border-color:#2e6b47; color:#fff; padding:7px 6px; font-size:11.5px; flex:1 1 auto; text-align:center; }
+.nav-pills .pill:hover, .nav-pills .pill.active { background:#1a3d2b; border-color:#1a3d2b; }
+#que-ver { scroll-margin-top: 130px; }
+@media (min-width: 769px) { #que-ver .turismo-grid { grid-template-columns: repeat(4, 1fr); } }
+</style>
+
+</head>
+  
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🌿</div>
+      <div class="nav-logo-text">
+        <span>Cabañas Río Mundo</span>
+        <span>Complejo El Lagunazo</span>
+      </div>
+    </a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- ===== NAV PILLS ===== -->
+<div class="nav-pills">
+  <a class="pill active" href="#reserva-online">Reservar</a>
+  <a class="pill" href="#cabanas">Cabañas</a>
+  <a class="pill" href="bono-regalo-escapada-riopar.html">🎁 Bono regalo</a>
+  <a class="pill" href="#contacto">Contacto</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">📍 Riópar · Parque Natural</div>
+    <h1>Cabañas en<br><em>Riópar</em></h1>
+    <p class="hero-sub">Escapadas, naturaleza y tranquilidad junto al espectacular Nacimiento del Río Mundo, dentro del Parque Natural</p>
+  </div>
+</header>
+
+<!-- ===== BIENVENIDA ===== -->
+<div class="bienvenida-nueva">
+  <div class="section-label">Bienvenidos</div>
+  <h2>Tu escapada rural<br>en <em>Riópar</em></h2>
+  <p>Dos acogedoras cabañas rurales en el exclusivo complejo El Lagunazo, con lago privado, a pocos minutos del Nacimiento del Río Mundo. El entorno perfecto para descansar, disfrutar en familia o una escapada romántica.</p>
+  <div class="features-row">
+    <div class="feat-pill">🌊 Lago privado</div>
+    <div class="feat-pill">🏊 Piscina en verano</div>
+    <div class="feat-pill">🌲 Parque Natural</div>
+    <div class="feat-pill">🦌 Fauna salvaje</div>
+  </div>
+  <a href="https://share.google/Djt5935st3klpWfUR" target="_blank" rel="noopener" style="display:block; text-decoration:none; color:inherit;">
+    <div class="rating-strip">
+      <div class="rating-avatars">
+        <div class="avatar">M</div>
+        <div class="avatar">A</div>
+        <div class="avatar">R</div>
+        <div class="avatar">+</div>
+      </div>
+      <div class="rating-text">
+        <div class="rating-stars">★★★★★</div>
+        <p><strong>Un montón de familias</strong> disfrutan cada año de nuestro complejo · Ver opiniones</p>
+      </div>
+    </div>
+  </a>
+</div>
+<!-- ===== CABIN CARDS ===== -->
+<section id="cabanas">
+  <h2>Nuestras exclusivas Cabañas</h2>
+  <div class="cabanas-nuevas">
+
+    <div class="cabin-card-nueva">
+      <div class="cabin-card-photo">
+        <img src="images/1000150768.jpg" alt="Cabaña Campanilla, casa rural para 6 personas en el complejo El Lagunazo, Riópar">
+        <span class="cabin-tag">⭐ Más popular</span>
+        <div class="cabin-capacity">👨‍👩‍👧 Hasta 6 personas</div>
+      </div>
+      <div class="cabin-body">
+        <h3>Cabaña Campanilla</h3>
+        <p>Capacidad para hasta 6 personas, dispone de 2 habitaciones y un altillo, perfecta para familias o grupos.</p>
+        <div class="cabin-feats">
+          <span class="cabin-feat">🛏 2 hab + altillo</span>
+          <span class="cabin-feat">👨‍👩‍👧 Familias</span>
+          <span class="cabin-feat">🌊 Lago privado</span>
+          <span class="cabin-feat">🌲 Entorno natural</span>
+          <span class="cabin-feat">💧 Cascada y Nacimiento del Río Mundo</span>
+        </div>
+        <a class="cabin-cta" href="cabana-campanilla.html">Ver Cabaña Campanilla</a>
+        <a class="cabin-reservar" href="#reserva-online" data-chalet="campanilla">Reservar esta cabaña</a>
+      </div>
+    </div>
+
+    <div class="cabin-card-nueva">
+      <div class="cabin-card-photo">
+        <img src="images/1000150795.jpg" alt="Cabaña El Tejo, casa rural para 4 personas junto al lago privado de El Lagunazo, Riópar">
+        <span class="cabin-tag">🌿 Romántica</span>
+        <div class="cabin-capacity">💑 Hasta 4 personas</div>
+      </div>
+      <div class="cabin-body">
+        <h3>Cabaña El Tejo</h3>
+        <p>Cabaña para hasta 4 personas, ideal para parejas o pequeñas familias que buscan tranquilidad y naturaleza.</p>
+        <div class="cabin-feats">
+          <span class="cabin-feat">🛏 1 habitación</span>
+          <span class="cabin-feat">💑 Parejas</span>
+          <span class="cabin-feat">🌄 Vistas</span>
+          <span class="cabin-feat">🌲 Entorno natural</span>
+          <span class="cabin-feat">💧 Cascada y Nacimiento del Río Mundo</span>
+        </div>
+        <a class="cabin-cta" href="cabana-el-tejo.html">Ver Cabaña El Tejo</a>
+        <a class="cabin-reservar" href="#reserva-online" data-chalet="tejo">Reservar esta cabaña</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ===== CARRUSEL GENERAL ===== -->
+<section class="carousel-general-section">
+  <h2>Galería General</h2>
+  <div class="carousel-container-general">
+    <div class="carousel-general-slides">
+      <div class="carousel-slide-general active"><img src="images/1000150795.jpg" alt="Lago privado del complejo El Lagunazo en Riópar"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150768.jpg" alt="Fachada de la Cabaña Campanilla en El Lagunazo, Riópar"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150757.jpg" alt="Nacimiento del Río Mundo en Riópar"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150758.jpg" alt="Exterior de la Cabaña Campanilla en El Lagunazo"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150760.jpg" alt="Interior de la Cabaña Campanilla, casa rural en Riópar"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150764.jpg" alt="Vista exterior de la Cabaña Campanilla rodeada de pinos"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150768.jpg" alt="Casa rural Cabaña Campanilla junto al Nacimiento del Río Mundo"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150775.jpg" alt="Habitación de la Cabaña Campanilla en El Lagunazo"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150776.jpg" alt="Salón de la Cabaña Campanilla, casa rural en Riópar"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150779.jpg" alt="Fachada de la casa rural Campanilla en El Lagunazo, Riópar"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150780.jpg" alt="Salón de la casa rural Campanilla en Riópar"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150783.jpg" alt="Salón con chimenea de la Cabaña Campanilla en El Lagunazo"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150787.jpg" alt="Chimenea en el salón de la casa rural Campanilla, Riópar"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150788.jpg" alt="Salón del alojamiento rural Campanilla en El Lagunazo"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150793.jpg" alt="Fachada exterior de la Cabaña Campanilla en Riópar"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150800.jpg" alt="Fachada de la Cabaña Campanilla en el complejo El Lagunazo"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150806.jpg" alt="Fachada de la casa rural Cabaña Campanilla en Riópar"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150807.jpg" alt="Chimenea de la Cabaña Campanilla en El Lagunazo, Riópar"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000150816.jpg" alt="Cocina y chimenea de la Cabaña Campanilla en El Lagunazo"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000173054.jpg" alt="Piscina de la casa rural en el complejo El Lagunazo, Riópar"></div>
+    </div>
+    <button class="carousel-button-general prev-general">❮</button>
+    <button class="carousel-button-general next-general">❯</button>
+    <div class="carousel-indicators-general"></div>
+  </div>
+</section>
+
+<!-- ===== CARRUSEL PISCINA ===== -->
+<section class="carousel-general-section">
+  <h2>Piscina en temporada de verano</h2>
+  <p>Durante los meses de verano, nuestros huéspedes pueden disfrutar de una piscina en plena naturaleza y totalmente rodeados de pinos, convirtiendo la estancia en una experiencia única y refrescante.</p>
+  <div class="carousel-container-general">
+    <div class="carousel-general-slides">
+      <div class="carousel-slide-general active"><img src="images/1000183084.jpg" alt="Lago del complejo El Lagunazo en primavera, Riópar"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000183086.jpg" alt="Piscina del complejo El Lagunazo rodeada de pinos en Riópar"></div>
+      <div class="carousel-slide-general"><img loading="lazy" src="images/1000183088.jpg" alt="Piscina del complejo El Lagunazo en Riópar"></div>
+    </div>
+    <button class="carousel-button-general prev-general">❮</button>
+    <button class="carousel-button-general next-general">❯</button>
+    <div class="carousel-indicators-general"></div>
+  </div>
+</section>
+
+<!-- ===== MOTOR DE RESERVAS ===== -->
+<section id="reserva-online">
+  <h2>Reserva Online</h2>
+  <div class="reserva-box">
+
+    <!-- ===== PASO 1: cabaña, fechas y precio ===== -->
+    <label for="cabaña">Selecciona cabaña</label>
+    <select id="cabaña">
+      <option value="campanilla">Cabaña Campanilla</option>
+      <option value="tejo">Cabaña El Tejo</option>
+    </select>
+
+    <label for="fechas">Selecciona tus fechas</label>
+    <div id="calendarioVisible"></div>
+
+    <!-- ===== LEYENDA CALENDARIO ===== -->
+    <div class="calendario-leyenda">
+      <div class="leyenda-item">
+        <div class="leyenda-color" style="background:#e8f5e9; border: 1px solid #a5d6a7;"></div>
+        <span>Disponible</span>
+      </div>
+      <div class="leyenda-item">
+        <div class="leyenda-color" style="background:#c62828;"></div>
+        <span>No disponible</span>
+      </div>
+      <div class="leyenda-item">
+        <div class="leyenda-color" style="background:#ffb74d;"></div>
+        <span>Posible salida</span>
+      </div>
+      <div class="leyenda-item">
+        <div class="leyenda-color" style="background:#e8f5e9; border: 2px solid #2e7d32;"></div>
+        <span>Posible entrada</span>
+      </div>
+    </div>
+
+    <p id="avisoFechas" class="aviso-fechas" style="display:none;">
+      ⚠️ Algunas fechas seleccionadas no están disponibles. Por favor elige otras.
+    </p>
+
+    <div id="mensajeUrgencia" class="mensaje-urgencia"></div>
+
+    <div class="aviso-50">
+      💶 <strong>Reserva desde solo 50 €</strong><br>
+      50 € de 1 a 3 noches<br>
+      100 € desde 4 noches<br>
+      Resto a pagar en destino
+    </div>
+
+    <button id="btnCalcular" type="button">Calcular precio</button>
+    <div class="spinner" id="spinner"></div>
+
+    <div id="resultado" class="resumen-reserva" style="display:none;">
+      <p><strong>Cabaña seleccionada:</strong> <span id="cabañaSeleccionada"></span></p>
+      <p><strong>Fechas de estancia:</strong> <span id="fechasSeleccionadas" class="fechas-seleccionadas"></span></p>
+      <p><strong>Total estancia:</strong> <span id="total"></span> €</p>
+      <p><strong>Descuento aplicado:</strong> <span id="descuento" class="descuento">0</span> €</p>
+      <p><strong>Reserva ahora:</strong> 50 €</p>
+      <p><strong>Resto a pagar en destino:</strong> <span id="resto"></span> €</p>
+
+      <button id="btnContinuar" type="button">Continuar con la reserva</button>
+
+      <!-- ===== PASO 2: datos del cliente y pago ===== -->
+      <div id="pasoDatos">
+        <h3>Tus datos</h3>
+
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" placeholder="Nombre">
+
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" placeholder="Teléfono">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Email">
+
+        <div class="condiciones-reserva">
+          <p>✅ Con los <strong>50 €</strong> confirmas tu reserva. El resto se paga en destino.</p>
+          <p>🔄 Cancelación gratis hasta 15 días antes de la llegada.</p>
+          <p>🕒 Entrada desde las 15:00 · Salida antes de las 11:00</p>
+        </div>
+
+        <label class="check-privacidad" for="aceptoPrivacidad">
+          <input type="checkbox" id="aceptoPrivacidad">
+          <span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y el <a href="aviso-legal.html" target="_blank" rel="noopener">aviso legal</a>.</span>
+        </label>
+
+        <button id="btnPagar" type="button">Pagar 100 € y reservar</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== PREGUNTAS FRECUENTES ===== -->
+<section id="faq">
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq-lista">
+
+    <details class="faq-item" name="faq">
+      <summary>¿Se admiten mascotas?</summary>
+      <p>Se admite un máximo de una mascota por cabaña, bajo la exclusiva responsabilidad de su dueño.</p>
+    </details>
+
+    <details class="faq-item" name="faq">
+      <summary>¿Incluye ropa de cama y toallas?</summary>
+      <p>Sí, hay ropa de cama y toallas.</p>
+    </details>
+
+    <details class="faq-item" name="faq">
+      <summary>¿Hay wifi?</summary>
+      <p>Sí, hay wifi.</p>
+    </details>
+
+    <details class="faq-item" name="faq">
+      <summary>¿Hay leña para la chimenea?</summary>
+      <p>Sí. Está incluida una cesta de leña. Si necesitas más, puedes pedirla; puede tener coste adicional.</p>
+    </details>
+
+    <details class="faq-item" name="faq">
+      <summary>¿Hay aparcamiento?</summary>
+      <p>Sí, se aparca al lado de las cabañas.</p>
+    </details>
+
+    <details class="faq-item" name="faq">
+      <summary>¿Se puede fumar?</summary>
+      <p>Está prohibido fumar.</p>
+    </details>
+
+    <details class="faq-item" name="faq">
+      <summary>¿Cómo se paga el resto de la estancia?</summary>
+      <p>El resto se paga en destino, en efectivo o por Bizum.</p>
+    </details>
+
+    <details class="faq-item" name="faq">
+      <summary>¿Hay piscina?</summary>
+      <p>Sí. La piscina está disponible desde el 20 de junio hasta el 15 de septiembre, aproximadamente, dependiendo de la climatología.</p>
+    </details>
+
+    <details class="faq-item" name="faq">
+      <summary>¿Cómo llegar?</summary>
+      <p>Busca «El Lagunazo, Riópar» en Google Maps. <a href="https://www.google.com/maps/search/?api=1&query=El%20Lagunazo%2C%20Ri%C3%B3par" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+    </details>
+
+  </div>
+</section>
+
+<!-- ===== RESERVAS PERSONALIZADAS ===== -->
+<section id="contacto">
+  <h2>Reservas personalizadas</h2>
+  <div style="background:#1a3d2b; border-radius:16px; padding:20px; margin-top:16px; text-align:center;">
+    <p style="color:#a8c9b5; font-size:14px; line-height:1.6; margin-bottom:16px;">
+      Las reservas se pueden gestionar directamente por WhatsApp para una atención más personalizada.
+    </p>
+    <a href="https://wa.me/34620419157" style="display:inline-flex; align-items:center; gap:8px; background:#25D366; color:#fff; text-decoration:none; border-radius:12px; padding:13px 22px; font-size:14px; font-weight:500;">
+      📱 WhatsApp 620 419 157
+    </a>
+  </div>
+</section>
+
+<!-- ===== QUÉ VER Y HACER CERCA DE RIÓPAR ===== -->
+<section id="que-ver">
+  <h2>Qué ver y hacer cerca de Riópar</h2>
+  <p>El Nacimiento del Río Mundo está a menos de 5 minutos del complejo. Consulta las distancias y todo lo que puedes visitar en nuestra <a href="que-ver-cerca-de-riopar.html" style="color:#2e6b47;font-weight:500;">guía de qué ver cerca de Riópar</a>.</p>
+  <div class="turismo-grid">
+
+    <a class="turismo-card" href="que-ver-cerca-de-riopar.html#nacimiento-del-rio-mundo">
+      <img loading="lazy" src="images/Riomundo1.jpg" alt="Nacimiento del Río Mundo y Los Chorros, Riópar">
+      <div class="turismo-card-body">
+        <h3>Nacimiento del Río Mundo y Los Chorros</h3>
+        <span>🚗 2 km · menos de 5 min</span>
+      </div>
+    </a>
+
+    <a class="turismo-card" href="que-ver-cerca-de-riopar.html#riopar">
+      <img loading="lazy" src="images/Otoñal3.jpg" alt="Riópar, Albacete">
+      <div class="turismo-card-body">
+        <h3>Riópar</h3>
+        <span>🚗 2 km · 5 min</span>
+      </div>
+    </a>
+
+    <a class="turismo-card" href="que-ver-cerca-de-riopar.html#riopar-viejo">
+      <img loading="lazy" src="images/Riopar4.jpg" alt="Visita Riópar Viejo">
+      <div class="turismo-card-body">
+        <h3>Riópar Viejo</h3>
+        <span>🚗 5 km · 7 min</span>
+      </div>
+    </a>
+
+    <a class="turismo-card" href="que-ver-cerca-de-riopar.html#sierra-del-segura">
+      <img loading="lazy" src="images/Riomundo5.jpg" alt="Rutas por la Sierra del Segura">
+      <div class="turismo-card-body">
+        <h3>Sierra del Segura</h3>
+        <span>🚗 30 min en coche</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ===== ENLACES DE LA ZONA ===== -->
+<section>
+  <h2>Más información sobre la zona</h2>
+  <p>Webs oficiales para preparar tu visita:</p>
+  <ul class="enlaces-zona">
+    <li><a href="https://share.google/LPTmToMKy8A3dSUTu" target="_blank" rel="noopener">Nacimiento del Río Mundo · Turismo de Castilla-La Mancha →</a></li>
+    <li><a href="https://share.google/ChmfJ2ZYkqmcmZguJ" target="_blank" rel="noopener">Chorros del Río Mundo · turismosierradelsegura.es →</a></li>
+    <li><a href="https://share.google/CG31ycy6HsSaIO1gV" target="_blank" rel="noopener">Riópar · descubre el municipio →</a></li>
+    <li><a href="https://www.turismocastillalamancha.es/es/destinos/encanto-rural/albacete/riopar-viejo" target="_blank" rel="noopener">Riópar Viejo · turismocastillalamancha.es →</a></li>
+    <li><a href="https://es.wikiloc.com/waypoints/EpgSt3/nacimiento-rio-mundo" target="_blank" rel="noopener">Rutas alrededor del Nacimiento del Río Mundo · wikiloc.com →</a></li>
+  </ul>
+</section>
+
+<!-- ===== UBICACIÓN ===== -->
+<section>
+  <h2>Ubicación</h2>
+  <p>📍 Complejo EL Lagunazo, Riópar</p>
+  <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-2.4443%2C38.4780%2C-2.4243%2C38.4980&amp;layer=mapnik&amp;marker=38.4880635%2C-2.4343093" width="100%" height="350" style="border:0;" loading="lazy" title="Mapa de la ubicación del complejo El Lagunazo en Riópar"></iframe>
+  <p style="margin-top:10px;font-size:14px;"><a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=38.4880635%2C-2.4343093" target="_blank" rel="noopener">📍 Cómo llegar (abrir en Google Maps)</a> <a href="https://www.openstreetmap.org/?mlat=38.4880635&amp;mlon=-2.4343093#map=16/38.4880635/-2.4343093" target="_blank" rel="noopener" style="margin-left:10px;color:#2e6b47;">Ver mapa más grande</a></p>
+</section>
+
+<footer>
+  <p><a href="aviso-legal.html">Aviso Legal</a> | <a href="privacidad.html">Política de Privacidad</a> | <a href="cookies.html">Política de Cookies</a></p>
+  <p id="secretoAdmin">© 2026 casaruralriomundo.es · Riópar</p>
+</footer>
+
+<a href="https://wa.me/34620419157" target="_blank" id="whatsappButton" title="Chatea con nosotros">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+</a>
+
+<div id="adminButton">🔒</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+<script src="js/main.js"></script>
+<script src="js/index-carousel.js"></script>
+
+<!-- ===== RESERVA EN DOS PASOS: mostrar los datos solo al continuar ===== -->
+<script>
+(function () {
+  var btnCalcular  = document.getElementById('btnCalcular');
+  var btnContinuar = document.getElementById('btnContinuar');
+  var pasoDatos    = document.getElementById('pasoDatos');
+  if (!btnCalcular || !btnContinuar || !pasoDatos) return;
+
+  // Paso 2: aparecen nombre, teléfono y email
+  btnContinuar.addEventListener('click', function () {
+    pasoDatos.style.display = 'block';
+    btnContinuar.style.display = 'none';
+    pasoDatos.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-}
 
-function pintarRangoVisual() {
-  limpiarSeleccionVisual();
-  if (!rangoInicio) return;
-  document.querySelectorAll(".flatpickr-day").forEach(d => {
-    if (!d.dateObj) return;
-    const f = new Date(d.dateObj); f.setHours(0,0,0,0);
-    const i = new Date(rangoInicio); i.setHours(0,0,0,0);
-    if (f.getTime() === i.getTime()) d.classList.add("startRange", "selected");
-    if (rangoFin) {
-      const e = new Date(rangoFin); e.setHours(0,0,0,0);
-      if (f.getTime() === e.getTime()) d.classList.add("endRange", "selected");
-      else if (f > i && f < e) d.classList.add("inRange");
-    }
-  });
-}
+  // Si recalculan el precio (otras fechas u otra cabaña), vuelven al paso 1
+  btnCalcular.addEventListener('click', function () {
+    pasoDatos.style.display = 'none';
+    btnContinuar.style.display = 'block';
 
-function validarRango(inicio, fin) {
-  const isoInicio = fechaLocal(inicio);
-  const isoFin = fechaLocal(fin);
-  if (esBloqueada(isoInicio) && esPrimerDiaBloque(isoInicio)) {
-    alert("No puedes iniciar la reserva en ese día."); return false;
-  }
-  let check = new Date(inicio); check.setDate(check.getDate() + 1);
-  while (check < fin) {
-    if (esBloqueada(fechaLocal(check))) {
-      alert("No puedes seleccionar un rango que incluye fechas ya reservadas."); return false;
-    }
-    check.setDate(check.getDate() + 1);
-  }
-  if (esBloqueada(isoFin) && !esPrimerDiaBloque(isoFin)) {
-    alert("No puedes terminar la reserva en ese día."); return false;
-  }
-  return true;
-}
-
-async function manejarClickDia(dayElem) {
-  if (!dayElem || !dayElem.dateObj) return;
-  const fecha = new Date(dayElem.dateObj);
-  const hoy = new Date(); hoy.setHours(0,0,0,0);
-  const fechaISO = fechaLocal(fecha);
-  const clase = colorearDias(fecha);
-
-  if (adminActivo) {
-    if (fecha < hoy) return;
-    if (cargaFallida) { alert("No se han podido cargar las reservas. Recarga la página antes de editar."); return; }
-    const cabaña = document.getElementById("cabaña").value;
-    const estabaBloqueada = bloqueosFlatpickr.includes(fechaISO);
-    if (estabaBloqueada) {
-      bloqueosFlatpickr = bloqueosFlatpickr.filter(f => f !== fechaISO);
-    } else if (!fechasOcupadasFlatpickr.includes(fechaISO)) {
-      bloqueosFlatpickr.push(fechaISO);
-    } else { return; }
-    const guardado = await guardarBloqueoEnBackend(fechaISO, !estabaBloqueada, cabaña);
-    if (!guardado) {
-      // Deshacer el cambio visual si el servidor no lo aceptó
-      if (estabaBloqueada) bloqueosFlatpickr.push(fechaISO);
-      else bloqueosFlatpickr = bloqueosFlatpickr.filter(f => f !== fechaISO);
-    }
-    inicializarFlatpickr();
-    return;
-  }
-
-  if (cargaFallida) return;
-  if (fecha < hoy) return;
-  if (clase === "dia-bloqueado") return;
-
-  // Naranja solo se bloquea como check-in, no como checkout
-  if (clase === "dia-entrada-ocupada" && !rangoInicio) return;
-
-  if (!rangoInicio) {
-    rangoInicio = new Date(fecha);
-    rangoFin = null;
-    pintarRangoVisual();
-  } else if (!rangoFin) {
-    if (fecha <= rangoInicio) {
-      rangoInicio = new Date(fecha);
-      pintarRangoVisual();
-      return;
-    }
-    if (!validarRango(rangoInicio, fecha)) {
-      rangoInicio = null; rangoFin = null;
-      limpiarSeleccionVisual();
-      return;
-    }
-    rangoFin = new Date(fecha);
-    pintarRangoVisual();
-    const opc = { year: "numeric", month: "long", day: "numeric" };
-    document.getElementById("fechasSeleccionadas").textContent =
-      `${rangoInicio.toLocaleDateString("es-ES", opc)} → ${rangoFin.toLocaleDateString("es-ES", opc)}`;
-  } else {
-    rangoInicio = null; rangoFin = null;
-    limpiarSeleccionVisual();
-    document.getElementById("fechasSeleccionadas").textContent = "";
-  }
-}
-
-function inicializarFlatpickr() {
-  if (flatpickrInstance) flatpickrInstance.destroy();
-  rangoInicio = null;
-  rangoFin = null;
-
-  flatpickrInstance = flatpickr("#calendarioVisible", {
-    inline: true,
-    mode: "range",
-    locale: "es",
-    dateFormat: "d-m-Y",
-
-    onDayCreate: function(dObj, dStr, fp, dayElem) {
-      const clase = colorearDias(new Date(dayElem.dateObj));
-      dayElem.classList.add(clase);
-      dayElem.style.pointerEvents = "auto";
-    },
-
-    onMonthChange: function() {
-      setTimeout(() => pintarRangoVisual(), 10);
-    },
-
-    onChange: function() {
-      // No hacer nada — el rango se gestiona manualmente
-    }
-  });
-
-  // Listener delegado en calendarContainer — sobrevive a cambios de mes
-  const cal = flatpickrInstance.calendarContainer;
-  cal.addEventListener("click", function(e) {
-    const dayElem = e.target.closest(".flatpickr-day");
-    if (dayElem) {
-      e.stopPropagation();
-      e.preventDefault();
-      manejarClickDia(dayElem);
-    }
-  }, true); // useCapture=true para interceptar antes que Flatpickr
-}
-
-// Aviso visible cuando no se pueden cargar las reservas
-function mostrarErrorCarga(mostrar) {
-  let aviso = document.getElementById("errorCargaReservas");
-  if (!aviso) {
-    const cal = document.getElementById("calendarioVisible");
-    if (!cal) return;
-    aviso = document.createElement("div");
-    aviso.id = "errorCargaReservas";
-    aviso.style.cssText = "display:none;background:#fff3cd;color:#664d03;border:1px solid #ffecb5;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px;";
-    aviso.textContent = "⏳ Cargando la disponibilidad, puede tardar hasta un minuto. Si no aparece, recarga la página.";
-    cal.parentNode.insertBefore(aviso, cal);
-  }
-  aviso.style.display = mostrar ? "block" : "none";
-}
-
-let reintentosCarga = 0;
-async function prepararFlatpickr() {
-  // Aviso inmediato: mientras el servidor responde (puede tardar si estaba dormido)
-  cargaFallida = true;
-  mostrarErrorCarga(true);
-  const reservas = await cargarReservasBackend();
-
-  if (!reservas) {
-    // El servidor gratuito de Render puede tardar ~50 s en despertar: reintentamos
-    cargaFallida = true;
-    mostrarErrorCarga(true);
-    fechasOcupadasFlatpickr = [];
-    bloqueosFlatpickr = [];
-    inicializarFlatpickr();
-    if (reintentosCarga++ < 8) setTimeout(prepararFlatpickr, 15000);
-    return;
-  }
-
-  cargaFallida = false;
-  reintentosCarga = 0;
-  mostrarErrorCarga(false);
-  reservasGlobal = reservas;
-  const cabaña = document.getElementById("cabaña").value;
-  fechasOcupadasFlatpickr = reservas[cabaña] || [];
-  bloqueosFlatpickr = cabaña === "campanilla"
-    ? reservas.bloqueos_campanilla
-    : reservas.bloqueos_tejo;
-  inicializarFlatpickr();
-  actualizarUrgencia(reservas);
-}
-
-function calcularReserva() {
-  const cabaña = document.getElementById("cabaña").value;
-  if (cargaFallida) {
-    alert("No se ha podido cargar la disponibilidad. Espera unos segundos y recarga la página."); return;
-  }
-  if (!rangoInicio || !rangoFin) {
-    alert("Selecciona un rango de fechas"); return;
-  }
-  const inicio = rangoInicio, fin = rangoFin;
-  const noches = Math.round((fin - inicio) / (1000*60*60*24));
-  const spinner = document.getElementById("spinner");
-  const resultado = document.getElementById("resultado");
-  spinner.style.display = "block";
-  resultado.style.display = "none";
-
-  setTimeout(() => {
-    const opc = { day: "numeric", month: "short" };
-    document.getElementById("fechasSeleccionadas").innerHTML =
-      `📅 ${inicio.toLocaleDateString("es-ES", opc)} - ${fin.toLocaleDateString("es-ES", opc)}<br>🛏 ${noches} ${noches===1?"noche":"noches"}`;
-
-    const minNoches = minimoNoches(inicio);
-    if (noches < minNoches) {
-      alert(`Mínimo ${minNoches} noches en estas fechas`);
-      spinner.style.display = "none"; return;
-    }
-
-    let total = 0;
-    for (let i = 0; i < noches; i++) {
-      const dia = new Date(inicio); dia.setDate(dia.getDate() + i);
-      let precio;
-      if (esTemporadaAlta(dia)) precio = 150;
-      else precio = esNocheFinde(dia)
-        ? (cabaña === "campanilla" ? 150 : 140)
-        : (cabaña === "campanilla" ? 115 : 110);
-      total += precio;
-    }
-
-    // Sin descuento si alguna noche cae en Semana Santa
-    let descuento = 0;
-    if (!estanciaEnSemanaSanta(inicio, noches)) {
-      if (noches>=6 && esTemporadaAlta(inicio)) descuento = total*0.10;
-      else if (noches>=3 && !esTemporadaAlta(inicio)) descuento = total*0.10;
-    }
-    total -= descuento;
-
-    document.getElementById("cabañaSeleccionada").innerText =
-      cabaña === "campanilla" ? "Cabaña Campanilla" : "Cabaña El Tejo";
-    document.getElementById("total").innerText = total.toFixed(2);
-    document.getElementById("descuento").innerText = descuento.toFixed(2);
-    ANTICIPO = anticipoPara(noches);
-    aplicarAnticipoEnTextos();
-    document.getElementById("resto").innerText = (total-ANTICIPO).toFixed(2);
-    spinner.style.display = "none";
-    resultado.style.display = "block";
-  }, 300);
-}
-
-// ---------- FESTIVOS ----------
-// Se tratan como fin de semana: precio de fin de semana, tanto la noche del festivo
-// como la víspera. Fechas fijas en formato "MM-DD". Si caen en domingo, el lunes también cuenta.
-const FESTIVOS_FIJOS = ["01-01","01-06","05-01","08-15","10-12","11-01","12-06","12-07","12-08","12-25"];
-
-function pascua(anio) {
-  const a = anio % 19, b = Math.floor(anio/100), c = anio % 100;
-  const d = Math.floor(b/4), e = b % 4, f = Math.floor((b+8)/25);
-  const g = Math.floor((b-f+1)/3);
-  const h = (19*a + b - d - g + 15) % 30;
-  const i = Math.floor(c/4), k = c % 4;
-  const l = (32 + 2*e + 2*i - h - k) % 7;
-  const m = Math.floor((a + 11*h + 22*l)/451);
-  const mes = Math.floor((h + l - 7*m + 114)/31);
-  const dia = ((h + l - 7*m + 114) % 31) + 1;
-  return new Date(anio, mes-1, dia);
-}
-
-function esFestivoNacional(fecha) {
-  const mm = String(fecha.getMonth()+1).padStart(2,"0");
-  const dd = String(fecha.getDate()).padStart(2,"0");
-  if (FESTIVOS_FIJOS.includes(`${mm}-${dd}`)) return true;
-  // Si un festivo fijo cae en domingo, el lunes siguiente también cuenta como festivo
-  const ayer = new Date(fecha);
-  ayer.setDate(ayer.getDate() - 1);
-  if (ayer.getDay() === 0) {
-    const am = String(ayer.getMonth()+1).padStart(2,"0");
-    const ad = String(ayer.getDate()).padStart(2,"0");
-    if (FESTIVOS_FIJOS.includes(`${am}-${ad}`)) return true;
-  }
-  const p = pascua(fecha.getFullYear());
-  for (const dias of [-3, -2]) {            // Jueves Santo y Viernes Santo
-    const f = new Date(p);
-    f.setDate(f.getDate() + dias);
-    if (f.getDate() === fecha.getDate() && f.getMonth() === fecha.getMonth()) return true;
-  }
-  return false;
-}
-
-// Noche de festivo o víspera de festivo
-function esNocheFestiva(dia) {
-  const siguiente = new Date(dia);
-  siguiente.setDate(siguiente.getDate() + 1);
-  return esFestivoNacional(dia) || esFestivoNacional(siguiente);
-}
-
-// Semana Santa: del Domingo de Ramos al Domingo de Resurrección (ambos incluidos).
-function esSemanaSanta(fecha) {
-  const p = pascua(fecha.getFullYear());
-  const inicio = new Date(p); inicio.setDate(inicio.getDate() - 7);
-  const f = new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate());
-  return f >= inicio && f <= p;
-}
-
-// ¿Alguna noche de la estancia cae en Semana Santa?
-function estanciaEnSemanaSanta(inicio, noches) {
-  for (let i = 0; i < noches; i++) {
-    const dia = new Date(inicio); dia.setDate(dia.getDate() + i);
-    if (esSemanaSanta(dia)) return true;
-  }
-  return false;
-}
-
-// Noche con precio de fin de semana: viernes, sábado, festivo o víspera de festivo
-function esNocheFinde(dia) {
-  const dow = dia.getDay();
-  return dow === 5 || dow === 6 || esNocheFestiva(dia);
-}
-
-// Mínimo de noches según la fecha de entrada:
-// - Temporada alta: 4 noches
-// - Semana Santa: 3 noches
-// - Resto: 2 noches
-function minimoNoches(inicio) {
-  if (esTemporadaAlta(inicio)) return 4;
-  if (esSemanaSanta(inicio)) return 3;
-  return 2;
-}
-
-function esTemporadaAlta(fecha) {
-  const mes = fecha.getMonth() + 1, dia = fecha.getDate();
-  return (mes === 7 || mes === 8 || (mes === 12 && dia >= 22) || (mes === 1 && dia <= 7));
-}
-
-// Botón "Pagar y reservar" (paso 2). El HTML ya se encarga de mostrar los datos
-// al pulsar "Continuar con la reserva"; aquí solo se validan.
-function reservar() {
-  const nombre = document.getElementById("nombre")?.value.trim();
-  const telefono = document.getElementById("telefono")?.value.trim();
-  const email = document.getElementById("email")?.value.trim();
-  const acepto = document.getElementById("aceptoPrivacidad");
-
-  if (!nombre || !telefono) {
-    alert("Completa tu nombre y teléfono para confirmar la reserva."); return;
-  }
-  if (!/\S+@\S+\.\S+/.test(email || "")) {
-    alert("Introduce un email válido."); return;
-  }
-  if (acepto && !acepto.checked) {
-    alert("Debes aceptar la política de privacidad y el aviso legal."); return;
-  }
-  // Pago online todavía no activo
-  alert("El pago online todavía no está activo.\n\nPara reservar escríbenos por WhatsApp al 620 419 157 y te confirmamos la reserva.");
-}
-
-// Pone el importe del anticipo en los textos de la página (así solo hay que cambiar ANTICIPO)
-function aplicarAnticipoEnTextos() {
-  try {
-    const t = `${ANTICIPO} €`;
-    const aviso = document.querySelector(".aviso-50");
-    if (aviso) aviso.innerHTML = `💶 <strong>Reserva desde solo ${ANTICIPO_CORTO} €</strong><br>` +
-      `${ANTICIPO_CORTO} € de 1 a ${NOCHES_ANTICIPO_CORTO} noches · ${ANTICIPO_LARGO} € desde ${NOCHES_ANTICIPO_CORTO + 1} noches<br>` +
-      `Resto a pagar en destino`;
-    document.querySelectorAll("#resultado p").forEach(p => {
-      const st = p.querySelector("strong");
-      if (st && st.textContent.trim().startsWith("Reserva ahora")) {
-        p.innerHTML = `<strong>Reserva ahora:</strong> ${t}`;
+    // Al terminar el cálculo, bajar hasta el resumen del precio
+    setTimeout(function () {
+      var resultado = document.getElementById('resultado');
+      if (resultado && resultado.style.display === 'block') {
+        resultado.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+    }, 500);
+  });
+
+  // Al cambiar de cabaña se oculta el precio anterior
+  var selector = document.getElementById('cabaña');
+  selector.addEventListener('change', function () {
+    document.getElementById('resultado').style.display = 'none';
+    pasoDatos.style.display = 'none';
+    btnContinuar.style.display = 'block';
+  });
+
+  // Botones "Reservar esta cabaña" de las tarjetas
+  document.querySelectorAll('[data-chalet]').forEach(function (enlace) {
+    enlace.addEventListener('click', function () {
+      selector.value = enlace.getAttribute('data-chalet');
+      selector.dispatchEvent(new Event('change'));
     });
-    const cond = document.querySelector(".condiciones-reserva p strong");
-    if (cond) cond.textContent = t;
-    const btn = document.getElementById("btnPagar");
-    if (btn) btn.textContent = `Pagar ${t} y reservar`;
-  } catch (err) {
-    console.error("aplicarAnticipoEnTextos:", err);
-  }
-}
+  });
+})();
 
-function actualizarUrgencia(fechasOcupadas) {
-  const mensaje = document.getElementById("mensajeUrgencia");
-  if (!mensaje || !fechasOcupadas) return;
-  const mes = new Date().getMonth()+1;
-  const ocupadas = (fechasOcupadas.campanilla?.length || 0) + (fechasOcupadas.tejo?.length || 0);
-  let texto = "";
-  if (mes===7||mes===8) texto = "🔥 Verano es temporada alta. Te recomendamos reservar pronto.";
-  else if (ocupadas>20) texto = "⚡ Quedan pocas fechas disponibles este mes.";
-  else if (ocupadas>10) texto = "📅 Este alojamiento suele reservarse rápido.";
-  else texto = "✨ Reserva ahora para asegurar tus fechas.";
-  mensaje.innerText = texto;
-}
+// ===== CANDADO DE ADMINISTRADOR: oculto para los visitantes =====
+// Se muestra solo en tu dispositivo: pulsando 5 veces seguidas el texto © del
+// pie de página. Después se recuerda en ese dispositivo.
+(function () {
+  var boton = document.getElementById('adminButton');
+  if (!boton) return;
 
-// Entrada de administrador: abre la web con ?admin=1 al final de la dirección y el candado
-// aparece (y se recuerda) en este dispositivo.
-function mostrarCandadoSiAdminEnURL() {
+  // Visible si ya lo activaste antes en este dispositivo
+  // o si ya hay una clave de administrador guardada.
   try {
-    if (new URLSearchParams(location.search).has("admin")) {
-      localStorage.setItem("riomundo_admin_visible", "1");
-      document.getElementById("adminButton")?.classList.add("visible");
+    if (localStorage.getItem('riomundo_admin_visible') ||
+        localStorage.getItem('riomundo_admin_pw')) {
+      boton.classList.add('visible');
     }
   } catch (e) {}
-}
 
-function initCarousel(containerSelector, slideSelector, prevSelector, nextSelector, indicatorSelector) {
-  document.querySelectorAll(containerSelector).forEach(container => {
-    const slides=container.querySelectorAll(slideSelector);
-    const prevBtn=container.querySelector(prevSelector);
-    const nextBtn=container.querySelector(nextSelector);
-    const indicators=container.querySelectorAll(indicatorSelector);
-    let currentIndex=0;
-    if (!slides.length) return;
-    function showSlide(index) {
-      slides.forEach((s,i)=>{s.style.display=i===index?"block":"none";});
-      indicators.forEach((ind,i)=>{ind.classList.toggle("active",i===index);});
-    }
-    nextBtn?.addEventListener("click",()=>{currentIndex=(currentIndex+1)%slides.length;showSlide(currentIndex);});
-    prevBtn?.addEventListener("click",()=>{currentIndex=(currentIndex-1+slides.length)%slides.length;showSlide(currentIndex);});
-    indicators.forEach((ind,i)=>{ind.addEventListener("click",()=>{currentIndex=i;showSlide(currentIndex);});});
-    showSlide(currentIndex);
-  });
-}
-
-function initHamburger() {
-  const hamburger=document.getElementById("hamburger");
-  const navMenu=document.getElementById("navMenu");
-  hamburger?.addEventListener("click",()=>{
-    navMenu?.classList.toggle("active");
-    hamburger.classList.toggle("active");
-  });
-}
-
-document.addEventListener("DOMContentLoaded", async () => {
-  aplicarAnticipoEnTextos();
-  mostrarCandadoSiAdminEnURL();
-  initHamburger();
-  initCarousel(".carousel-container",".carousel-slide",".prev",".next",".indicator");
-  initCarousel(".carousel-container-general",".carousel-slide-general",".prev-general",".next-general",".indicator-general");
-
-  document.getElementById("btnCalcular")?.addEventListener("click", calcularReserva);
-  document.getElementById("btnPagar")?.addEventListener("click", reservar);
-  document.getElementById("cabaña")?.addEventListener("change", prepararFlatpickr);
-
-  const adminButton = document.getElementById("adminButton");
-  adminButton?.addEventListener("click", async () => {
-    if (adminActivo) {
-      desactivarAdmin(false);
-      if (confirm("Modo administrador desactivado.\n\n¿Quieres también borrar la contraseña guardada en este dispositivo?")) {
-        borrarClaveGuardada();
+  var texto = document.getElementById('secretoAdmin');
+  var toques = 0, temporizador;
+  if (texto) {
+    texto.addEventListener('click', function () {
+      toques++;
+      clearTimeout(temporizador);
+      temporizador = setTimeout(function () { toques = 0; }, 2000);
+      if (toques >= 5) {
+        boton.classList.add('visible');
+        try { localStorage.setItem('riomundo_admin_visible', '1'); } catch (e) {}
+        toques = 0;
       }
-      return;
-    }
+    });
+  }
+})();
+</script>
 
-    // 1) Contraseña guardada en este dispositivo
-    const guardada = leerClaveGuardada();
-    if (guardada) {
-      const r = await verificarPassword(guardada);
-      if (r === "ok") {
-        adminPassword = guardada; adminActivo = true;
-        adminButton.style.backgroundColor = "#4caf50";
-        alert("Modo administrador activado"); return;
-      }
-      if (r === "error") { alert("Error al conectar con el servidor. Inténtalo de nuevo en unos segundos."); return; }
-      borrarClaveGuardada(); // la guardada ya no vale
-    }
-
-    // 2) Pedirla
-    const clave = prompt("Introduce la contraseña de administrador:");
-    if (!clave) return;
-    const r = await verificarPassword(clave);
-    if (r === "ok") {
-      adminPassword = clave; adminActivo = true;
-      guardarClave(clave);
-      adminButton.style.backgroundColor = "#4caf50";
-      alert("Modo administrador activado");
-    } else if (r === "incorrecta") {
-      alert("Contraseña incorrecta (o demasiados intentos; espera unos minutos).");
-    } else {
-      alert("Error al conectar con el servidor");
-    }
-  });
-
-  await prepararFlatpickr();
-
-  setInterval(async()=>{
-    const reservas = await cargarReservasBackend();
-    if (reservas) actualizarUrgencia(reservas);
-  }, 2*60*60*1000);
-});
+</body>
+</html>
