@@ -10,7 +10,14 @@ function fechaLocal(date) {
 const BACKEND_URL = "https://rafaellabandeira-github-io.onrender.com/reservas";
 
 // Importe que se paga ahora para reservar (el resto se paga en destino)
-const ANTICIPO = 100;
+// Anticipo según la estancia: 3 noches o menos = 50 €, 4 noches o más = 100 €
+const ANTICIPO_CORTO = 50;
+const ANTICIPO_LARGO = 100;
+const NOCHES_ANTICIPO_CORTO = 3;
+function anticipoPara(noches) {
+  return noches <= NOCHES_ANTICIPO_CORTO ? ANTICIPO_CORTO : ANTICIPO_LARGO;
+}
+let ANTICIPO = ANTICIPO_CORTO;
 
 // ---------- CONTRASEÑA DE ADMIN ----------
 // No está en el código: se escribe una vez y se recuerda en ESTE dispositivo.
@@ -362,6 +369,8 @@ function calcularReserva() {
       cabaña === "campanilla" ? "Cabaña Campanilla" : "Cabaña El Tejo";
     document.getElementById("total").innerText = total.toFixed(2);
     document.getElementById("descuento").innerText = descuento.toFixed(2);
+    ANTICIPO = anticipoPara(noches);
+    aplicarAnticipoEnTextos();
     document.getElementById("resto").innerText = (total-ANTICIPO).toFixed(2);
     spinner.style.display = "none";
     resultado.style.display = "block";
@@ -478,7 +487,7 @@ function aplicarAnticipoEnTextos() {
   try {
     const t = `${ANTICIPO} €`;
     const aviso = document.querySelector(".aviso-50 strong");
-    if (aviso) aviso.textContent = `Reserva desde solo ${t}`;
+    if (aviso) aviso.textContent = `Reserva desde solo ${ANTICIPO_CORTO} €`;
     document.querySelectorAll("#resultado p").forEach(p => {
       const st = p.querySelector("strong");
       if (st && st.textContent.trim().startsWith("Reserva ahora")) {
