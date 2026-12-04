@@ -6,4 +6,3 @@
   <url><loc>https://casaruralriomundo.es/bono-regalo-escapada-riopar.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://casaruralriomundo.es/que-ver-cerca-de-riopar.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
 </urlset>
-
