@@ -668,6 +668,9 @@ html { scroll-behavior: smooth; }
 
 /* ===== BORDES VERDES (como el motor de reservas) ===== */
 .cabin-card-nueva { border: 4px solid #4caf50; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,.1); }
+.enlaces-zona{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.enlaces-zona a{display:block;padding:12px 14px;background:#f1f8f2;border-left:4px solid #4caf50;border-radius:10px;color:#2e6b47;text-decoration:none;font-weight:500}
+.enlaces-zona a:hover{background:#e3f1e5}
 .turismo-card { border: 4px solid #4caf50; border-radius: 16px; }
 .nav-pills { gap: 5px !important; padding: 10px 10px !important; }
 .nav-pills .pill { background:#2e6b47; border-color:#2e6b47; color:#fff; padding:7px 6px; font-size:11.5px; flex:1 1 auto; text-align:center; }
@@ -877,6 +880,7 @@ html { scroll-behavior: smooth; }
 
     <div class="aviso-50">
       💶 <strong>Reserva desde solo 50 €</strong><br>
+      50 € de 1 a 3 noches · 100 € desde 4 noches<br>
       Resto a pagar en destino
     </div>
 
@@ -1031,53 +1035,17 @@ html { scroll-behavior: smooth; }
   </div>
 </section>
 
-<!-- ===== QUÉ HACER EN LA ZONA ===== -->
+<!-- ===== ENLACES DE LA ZONA ===== -->
 <section>
   <h2>Más información sobre la zona</h2>
-  <p>Riópar y sus alrededores ofrecen una gran variedad de actividades y lugares que visitar durante tu estancia.</p>
-  <div class="turismo-grid">
-
-    <a class="turismo-card" href="https://share.google/LPTmToMKy8A3dSUTu" target="_blank" rel="noopener">
-      <img loading="lazy" src="images/Riomundo1.jpg" alt="Nacimiento del Río Mundo">
-      <div class="turismo-card-body">
-        <h3>Nacimiento del Río Mundo</h3>
-        <span>Web oficial de Turismo de Castilla-La Mancha →</span>
-      </div>
-    </a>
-
-    <a class="turismo-card" href="https://share.google/ChmfJ2ZYkqmcmZguJ" target="_blank" rel="noopener">
-      <img loading="lazy" src="images/Riomundo2.jpg" alt="Chorros o nacimiento del Río Mundo">
-      <div class="turismo-card-body">
-        <h3>Chorros o nacimiento del Río Mundo</h3>
-        <span>turismosierradelsegura.es →</span>
-      </div>
-    </a>
-
-    <a class="turismo-card" href="https://share.google/CG31ycy6HsSaIO1gV" target="_blank" rel="noopener">
-      <img loading="lazy" src="images/Otoñal3.jpg" alt="Riópar">
-      <div class="turismo-card-body">
-        <h3>Riópar</h3>
-        <span>Descubre el municipio →</span>
-      </div>
-    </a>
-
-    <a class="turismo-card" href="https://www.turismocastillalamancha.es/es/destinos/encanto-rural/albacete/riopar-viejo" target="_blank" rel="noopener">
-      <img loading="lazy" src="images/Riopar4.jpg" alt="Visita Riópar Viejo">
-      <div class="turismo-card-body">
-        <h3>Visita Riópar Viejo</h3>
-        <span>turismocastillalamancha.es →</span>
-      </div>
-    </a>
-
-    <a class="turismo-card" href="https://es.wikiloc.com/waypoints/EpgSt3/nacimiento-rio-mundo" target="_blank" rel="noopener">
-      <img loading="lazy" src="images/Riomundo5.jpg" alt="Rutas alrededor del Nacimiento del Río Mundo">
-      <div class="turismo-card-body">
-        <h3>Rutas alrededor del Nacimiento del Río Mundo</h3>
-        <span>wikiloc.com →</span>
-      </div>
-    </a>
-
-  </div>
+  <p>Webs oficiales para preparar tu visita:</p>
+  <ul class="enlaces-zona">
+    <li><a href="https://share.google/LPTmToMKy8A3dSUTu" target="_blank" rel="noopener">Nacimiento del Río Mundo · Turismo de Castilla-La Mancha →</a></li>
+    <li><a href="https://share.google/ChmfJ2ZYkqmcmZguJ" target="_blank" rel="noopener">Chorros del Río Mundo · turismosierradelsegura.es →</a></li>
+    <li><a href="https://share.google/CG31ycy6HsSaIO1gV" target="_blank" rel="noopener">Riópar · descubre el municipio →</a></li>
+    <li><a href="https://www.turismocastillalamancha.es/es/destinos/encanto-rural/albacete/riopar-viejo" target="_blank" rel="noopener">Riópar Viejo · turismocastillalamancha.es →</a></li>
+    <li><a href="https://es.wikiloc.com/waypoints/EpgSt3/nacimiento-rio-mundo" target="_blank" rel="noopener">Rutas alrededor del Nacimiento del Río Mundo · wikiloc.com →</a></li>
+  </ul>
 </section>
 
 <!-- ===== UBICACIÓN ===== -->
